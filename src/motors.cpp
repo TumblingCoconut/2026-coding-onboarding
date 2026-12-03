@@ -41,3 +41,49 @@ void motors_init(void) {
  * REMEMBER: FIRST DECLARE YOUR FUNCTIONS IN THE HEADER FILE (MOTORS.H, IN PATH ./MICROMOUSE2026/INCLUDE/MOTORS.H)
  * TIP: USE THE SPEED LIMITS WE DEFINED IN THE HEADER FILE TO CLAMP THE SPEED & MAKE SURE NOTHING GOES WRONG!
  */
+
+ void motor_set(MotorID motor, MotorDirection dir, int speed) {
+    const MotorPins &p = motorPins[motor];
+    speed = constrain(speed, MOTOR_SPEED_MIN, MOTOR_SPEED_MAX);
+
+    switch (dir) {
+        case DIR_FORWARD:
+            digitalWrite(p.input1Pin, HIGH);
+            digitalWrite(p.input2Pin, LOW);
+            analogWrite(p.enablePin, speed);
+            break;
+        case DIR_REVERSE:
+            digitalWrite(p.input1Pin, LOW);
+            digitalWrite(p.input2Pin, HIGH);
+            analogWrite(p.enablePin, speed);
+            break;
+        default:
+            digitalWrite(p.input1Pin, LOW);
+            digitalWrite(p.input2Pin, LOW);
+            analogWrite(p.enablePin, 0);
+            break;
+    }    
+}  
+        
+ static void motor_signed(MotorID m, int s) {
+    if (s > 0){
+        motor_set(m, DIR_FORWARD, s);
+    }
+    else if (s < 0){
+        motor_set(m, DIR_REVERSE, s);
+    }
+    else {
+        motor_set(m, DIR_BRAKE, 0);
+    }
+ }
+
+
+ void motors_drive(int speed){
+    motor_signed(MOTOR_LEFT, speed);
+    motor_signed(MOTOR_RIGHT, speed);
+ }
+
+ void motors_rotate(int speed){
+    motor_signed(MOTOR_LEFT, speed);
+    motor_signed(MOTOR_RIGHT, -speed);
+ }

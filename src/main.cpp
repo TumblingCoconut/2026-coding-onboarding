@@ -31,6 +31,10 @@ void loop() {
    *      EXAMPLE IS IN LINE 14 - DELAY FOR 1 SECOND
    * TIP: USE LOW SPEEDS FIRST (80 > speed > 40).
    */
+    motors_drive(60);   delay(2000);  // Mode 1: forward
+    motors_drive(-60);  delay(2000);  // Mode 2: backward
+    motors_rotate(60);  delay(2000);  // Mode 3: clockwise
+    motors_rotate(-60); delay(2000);  // Mode 4: counterclockwise
 
   /** SENSORS ASSIGNMENT
    * TODO: USE THE FUNCTIONS YOU'VE WRITTEN TO HAVE THE MICROMOUSE GO IN A SQUARE LOOP
@@ -46,3 +50,4 @@ void loop() {
    *           NO HINTS!
    */
 }
+
